@@ -1,0 +1,38 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "vencloud-worker",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-07-05",
+	"compatibility_flags": ["nodejs_compat"],
+	"observability": {
+		"enabled": true,
+		"logs": {
+			"head_sampling_rate": 1
+		}
+	},
+	"vars": {
+		"ROOT_REDIRECT": "https://github.com/Vencord/Vencloud",
+		"SIZE_LIMIT": "24576",
+		"ALLOWED_USERS": "",
+		"ALLOWED_ORIGINS": "https://discord.com,https://ptb.discord.com,https://canary.discord.com,https://discordapp.com,https://ptb.discordapp.com,https://canary.discordapp.com",
+		"DISCORD_REDIRECT_URI": "http://localhost:8787/v1/oauth/callback",
+		"DISCORD_CLIENT_ID": "",
+		"DISCORD_CLIENT_SECRET": "",
+		"PEPPER_SETTINGS": "",
+		"PEPPER_SECRETS": ""
+	},
+	"kv_namespaces": [
+		{
+			"binding": "OAUTH_KV",
+			"id": "local-oauth-kv"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "vencloud",
+			"database_id": "local-vencloud-db",
+			"migrations_dir": "./migrations"
+		}
+	]
+}
